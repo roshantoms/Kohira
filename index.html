@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kohira</title>
+    <link rel="icon" href="icon.ico" type="image/x-icon"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-4 md:p-8 text-gray-800">
+    <div class="container mx-auto">
+        <header class="text-center mb-8 p-4">
+            <h1 class="text-4xl font-extrabold text-indigo-600 mb-2">Kohira</h1>
+            <p class="text-lg text-gray-500 max-w-3xl mx-auto">
+            Transform foreign scripts into English effortlessly! Kohira provides fast, accurate phonetic Romanization for Japanese, Korean, and Hindi, helping you read, share, and understand texts like a native.</p>
+        </header>
+
+        <main>
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                <div class="grid input-section gap-6">
+                    <!-- Input Section -->
+                    <div class="flex flex-col">
+                        <label for="input-text" class="font-semibold mb-2 text-gray-700 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            Input Text (Hindi, Japanese, or Korean)
+                        </label>
+                        <textarea id="input-text" class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition duration-150 text-base resize-y" placeholder="Paste your text here..."></textarea>
+                    </div>
+
+                    <!-- Output Section -->
+                    <div class="flex flex-col">
+                        <label for="output-text" class="font-semibold mb-2 text-gray-700 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            English Transliteration
+                        </label>
+                        <div id="output-text" class="output-container bg-gray-50 border border-gray-300 rounded-lg p-3 font-mono text-gray-800"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex gap-4 mb-8 flex-wrap">
+                <button id="transliterate-btn" class="flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 transition duration-150 ease-in-out transform hover:scale-[1.02]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    Transliterate Text
+                </button>
+                <button id="clear-btn" class="flex items-center gap-2 px-6 py-3 bg-white text-gray-700 font-semibold border border-gray-300 rounded-lg shadow-md hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200 transition duration-150">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    Clear All
+                </button>
+                <button id="copy-btn" class="flex items-center gap-2 px-6 py-3 bg-white text-gray-700 font-semibold border border-gray-300 rounded-lg shadow-md hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200 transition duration-150">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    Copy Output
+                </button>
+            </div>
+            
+            <!-- Language Info Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-indigo-500">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-2">Hindi (Devanagari)</h3>
+                    <p class="text-gray-600 text-sm">Reads Like a Native: Converts Devanagari script into smooth English letters. It automatically removes silent 'a' sounds (schwa dropping) so words like **कमल** (kamal) look natural, not confusing.</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-indigo-500">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-2">Japanese (Kana)</h3>
+                    <p class="text-gray-600 text-sm">Accurate Hepburn System: Provides perfect Romanization for reading Japanese. It handles tricky sounds like double consonants (**っ** $\to$ 't') and combined characters (**きょ** $\to$ 'kyo') so you can pronounce words correctly.</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-indigo-500">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-2">Korean (Hangul)</h3>
+                    <p class="text-gray-600 text-sm">Official Standard Romanization (RRK): Uses the official system recognized worldwide (Revised Romanization of Korean). This ensures the Romanized text you get (like **서울** $\to$ **Seoul**) is the most correct and reliable form.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="text-center mt-12 py-4 text-gray-500 text-sm">
+            <p>Kohira &copy; 2025</p>
+        </footer>
+    </div>
+    <script src="transliterator.js"></script>
+</body>
+</html>
